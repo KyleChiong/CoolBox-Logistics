@@ -1,4 +1,5 @@
- body {
+/* === GLOBAL STYLES === */
+body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
@@ -8,36 +9,57 @@
     color: #000;
 }
 
+/* === HEADER / NAVBAR === */
 .header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px;
+    padding: 15px 20px;
     background: #e8f1ff;
+    position: relative;
 }
 
 .header h1 {
     color: #1a73e8;
     margin: 0;
+    font-size: 24px;
+}
+
+/* Navigation links (desktop) */
+.nav {
+    display: flex;
+    gap: 15px;
 }
 
 .nav a {
-    margin: 0 10px;
+    margin: 0;
     text-decoration: none;
     color: #000;
+    font-size: 16px;
 }
 
+/* === HAMBURGER MENU === */
+#menu-toggle {
+    display: none;
+}
+
+.hamburger {
+    display: none;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* === HERO SECTION === */
 .hero {
     height: 250px;
-    background-image: url(background\ image.jpg);
+    background-image: url("background image.jpg");
     background-size: cover;
     background-position: center;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 40px;
-    position: relative;
+    padding: 25px;
 }
 
 .hero-content {
@@ -60,8 +82,9 @@
     text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
 }
 
+/* === WHY CHOOSE SECTION === */
 .why-choose {
-    padding: 50px 50px;
+    padding: 50px 20px;
     text-align: center;
 }
 
@@ -70,9 +93,52 @@
     margin-bottom: 35px;
 }
 
+/* === FOOTER === */
 .footer {
     background: #e8f1ff;
     text-align: center;
     padding: 20px;
 }
 
+/* =============================
+   RESPONSIVE (MOBILE)
+   ============================= */
+@media (max-width: 768px) {
+
+    /* Header layout change */
+    .nav {
+        display: none;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: #e8f1ff;
+        width: 100%;
+        flex-direction: column;
+        padding: 15px 0;
+        text-align: center;
+    }
+
+    /* Show menu when toggled */
+    #menu-toggle:checked ~ .nav {
+        display: flex;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    /* Hero text smaller on mobile */
+    .hero-content h2 {
+        font-size: 28px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    /* Why Choose padding smaller */
+    .why-choose {
+        padding: 40px 15px;
+    }
+
+}
